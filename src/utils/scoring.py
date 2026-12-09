@@ -38,7 +38,7 @@ class GestureScorer:
         if os.path.exists(static_csv):
             try:
                 df = pd.read_csv(static_csv)
-                feat_cols = [f"f_{i}" for i in range(78)]
+                feat_cols = sorted([c for c in df.columns if c.startswith("f_")], key=lambda x: int(x.split("_")[1]))
                 if "label" in df.columns and all(c in df.columns for c in feat_cols):
                     for lbl, group in df.groupby("label"):
                         fb["static"][str(lbl).strip().lower()] = (
@@ -70,7 +70,7 @@ class GestureScorer:
 
         if isinstance(entry, dict):
             preferred_keys = [
-                "feat_78", "mean_feat", "features", "seq_features",
+                "mean_shape", "feat_78", "mean_feat", "features", "seq_features",
                 "template", "centroid", "mean", "X", "angles", "mean_angles",
             ]
             for k in preferred_keys:
@@ -152,7 +152,7 @@ class GestureScorer:
         if tmpl is None:
             return {"score": 0.0, "grade": "Chua co mau", "feedback": f"Thieu mau '{label}'"}
 
-        if sample.ndim == 1 and sample.shape[0] == 78 and tmpl.ndim == 1 and tmpl.shape[0] == 15:
+        if sample.ndim == 1 and sample.shape[0] >= 78 and tmpl.ndim == 1 and tmpl.shape[0] == 15:
             sample = sample[63:78]
 
         if sample.ndim == 2 and tmpl.ndim == 2 and sample.shape[0] != tmpl.shape[0]:

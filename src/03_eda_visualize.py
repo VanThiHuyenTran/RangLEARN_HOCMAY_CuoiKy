@@ -104,7 +104,7 @@ def plot_dynamic_eda(npz_path: str, fig_dir: str, seed: int = 42):
         plt.figure(figsize=(8, 6))
         for lbl in tone_labels:
             mean_seq = X[y == lbl].mean(axis=0)  # (30, 90)
-            tx, ty = mean_seq[:, 81], -mean_seq[:, 82]  # Đảo dấu y để khớp trục màn hình
+            tx, ty = mean_seq[:, -9], -mean_seq[:, -8]  # Đảo dấu y để khớp trục màn hình
             plt.plot(tx, ty, marker="o", markersize=3, linewidth=2, label=lbl)
             plt.scatter(tx[0], ty[0], s=60, marker="s")  # Điểm bắt đầu
         plt.title("Quy dao chuyen dong trung binh dau ngon tro cua 5 dau thanh", fontsize=11, fontweight="bold")
