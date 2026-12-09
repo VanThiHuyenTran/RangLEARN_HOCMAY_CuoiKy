@@ -1,9 +1,9 @@
 Model,Best_Params,CV_Macro_F1
-Gaussian_NB,{'var_smoothing': 1e-09},31.76
-Decision_Tree,"{'criterion': 'gini', 'max_depth': 20}",32.8
-kNN,"{'metric': 'euclidean', 'n_neighbors': 7}",40.44
-AdaBoost,"{'learning_rate': 1.0, 'n_estimators': 100}",15.24
-Random_Forest,"{'max_depth': 15, 'n_estimators': 100}",42.96
-XGBoost,"{'learning_rate': 0.1, 'max_depth': 6, 'n_estimators': 200}",38.95
-SVM,"{'C': 10.0, 'gamma': 'scale', 'kernel': 'linear'}",43.45
-ANN_MLP,"{'alpha': 0.0001, 'hidden_layer_sizes': (128, 64)}",39.65
+Gaussian_NB,{'var_smoothing': 1e-05},58.88
+Decision_Tree,"{'criterion': 'entropy', 'max_depth': 10}",57.03
+kNN,"{'metric': 'euclidean', 'n_neighbors': 3}",65.68
+AdaBoost,"{'learning_rate': 1.0, 'n_estimators': 100}",20.79
+Random_Forest,"{'max_depth': None, 'n_estimators': 100}",69.26
+XGBoost,"{'learning_rate': 0.05, 'max_depth': 4, 'n_estimators': 200}",63.62
+SVM,"{'C': 1.0, 'gamma': 'scale', 'kernel': 'rbf'}",71.38
+ANN_MLP,"{'alpha': 0.01, 'hidden_layer_sizes': (128, 64)}",68.55

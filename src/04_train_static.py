@@ -245,16 +245,16 @@ def main():
 
     ann_model = trained_models["ANN_MLP"]
     if hasattr(ann_model, "loss_curve_"):
-        plt.figure(figsize=(8, 4.5))
-        plt.plot(ann_model.loss_curve_, label="Training Loss (Cross-Entropy)", linewidth=2)
+        fig, ax1 = plt.subplots(figsize=(8, 4.5))
+        ax1.plot(ann_model.loss_curve_, color="tab:blue", label="Training Loss", linewidth=2)
+        ax1.set_xlabel("Epoch")
+        ax1.set_ylabel("Training Loss (Cross-Entropy)", color="tab:blue")
         if hasattr(ann_model, "validation_scores_"):
-            ax2 = plt.twinx()
+            ax2 = ax1.twinx()
             ax2.plot(ann_model.validation_scores_, color="green", linestyle="--", label="Validation Accuracy")
             ax2.set_ylabel("Validation Accuracy", color="green")
-        plt.title("Duong cong huan luyen ANN (Bias - Variance Analysis)", fontsize=11, fontweight="bold")
-        plt.xlabel("Epoch")
-        plt.ylabel("Loss")
-        plt.grid(True, alpha=0.4)
+        ax1.set_title("Duong cong huan luyen ANN (Bias - Variance Analysis)", fontsize=11, fontweight="bold")
+        ax1.grid(True, alpha=0.4)
         plt.tight_layout()
         plt.savefig(os.path.join(fig_dir, "learning_curve_static_ann.png"), dpi=300)
         plt.close()

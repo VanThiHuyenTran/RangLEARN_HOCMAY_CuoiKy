@@ -1,13 +1,13 @@
 ﻿Branch,Model,Accuracy (%),Precision (%),Recall (%),F1-Weighted (%),F1-Macro (%)
-Static,Gaussian_NB,47.81,47.49,47.81,44.93,43.64
-Static,Decision_Tree,39.44,43.97,39.44,35.57,34.87
-Static,kNN,62.55,66.89,62.55,62.18,61.83
-Static,AdaBoost,35.06,27.78,35.06,28.81,28.94
-Static,Random_Forest,66.93,76.79,66.93,66.96,66.91
-Static,XGBoost,65.34,70.97,65.34,64.75,65.01
-Static,SVM,66.93,76.47,66.93,66.41,67.02
-Static,ANN_MLP,67.73,74.99,67.73,67.24,66.83
-Dynamic,LSTM,9.09,1.01,9.09,1.82,1.82
-Dynamic,RNN_Baseline,9.09,1.14,9.09,2.02,2.02
-Dynamic,SVM_Seq,9.09,0.83,9.09,1.52,1.52
-Dynamic,XGBoost_Seq,9.09,0.83,9.09,1.52,1.52
+Static,Gaussian_NB,70.82,78.46,70.82,71.22,70.49
+Static,Decision_Tree,52.79,53.73,52.79,50.02,50.46
+Static,kNN,72.53,77.57,72.53,73.65,73.44
+Static,AdaBoost,48.07,50.69,48.07,41.82,43.03
+Static,Random_Forest,75.97,83.15,75.97,77.23,77.05
+Static,XGBoost,80.26,88.59,80.26,82.89,82.77
+Static,SVM,75.11,81.28,75.11,76.53,76.36
+Static,ANN_MLP,69.1,74.09,69.1,69.36,68.56
+Dynamic,LSTM,42.86,30.36,42.86,33.81,33.81
+Dynamic,RNN_Baseline,21.43,9.52,21.43,11.22,11.22
+Dynamic,SVM_Seq,7.14,0.51,7.14,0.95,0.95
+Dynamic,XGBoost_Seq,57.14,40.48,57.14,45.24,45.24
